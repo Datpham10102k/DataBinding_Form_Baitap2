@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+sourceCompatibility = '17'
+targetCompatibility = '17'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    // Spring MVC (bản Jakarta EE 9+)
+    implementation 'org.springframework:spring-webmvc:6.1.1'
+
+    // Thymeleaf
+    implementation 'org.thymeleaf:thymeleaf-spring6:3.1.2.RELEASE'
+
+    // Upload file
+    implementation 'commons-fileupload:commons-fileupload:1.5'
+    implementation 'commons-io:commons-io:2.15.1'
+
+    // Servlet API Jakarta (Tomcat 10 yêu cầu jakarta.*)
+    providedCompile 'jakarta.servlet:jakarta.servlet-api:6.0.0'
+
+    // JSTL (nếu bạn dùng JSP)
+    implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:3.0.0'
+    implementation 'org.glassfish.web:jakarta.servlet.jsp.jstl:3.0.1'
+
+    // Test (không bắt buộc)
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
